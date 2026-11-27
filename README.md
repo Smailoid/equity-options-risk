@@ -65,9 +65,9 @@ For a log-return scenario $R$, prices are reconstructed as $S^{scen}=S_0\exp(R)$
 
 At confidence level $c$, VaR is reported using the P&L convention:
 
-$$
-\operatorname{VaR}_c=-q_{1-c}(P\&L).
-$$
+```math
+\mathrm{VaR}_c = -q_{1-c}(\mathrm{PnL})
+```
 
 Historical simulation preserves the cross-sectional return vectors observed on the same dates. Monte Carlo generates Gaussian or multivariate Student scenarios using Cholesky correlation. For Student scenarios with $\nu>2$, a common chi-square scale per scenario preserves the requested covariance.
 
@@ -75,15 +75,15 @@ Historical simulation preserves the cross-sectional return vectors observed on t
 
 With euro-delta vector $D$ and daily return covariance $\Sigma$, the Gaussian linear model gives:
 
-$$
-\operatorname{VaR}^{DN}_c=\Phi^{-1}(c)\sqrt{D^\top\Sigma D}.
-$$
+```math
+\mathrm{VaR}^{\mathrm{DN}}_c = \Phi^{-1}(c)\sqrt{D^\top\Sigma D}
+```
 
 The notebook's delta-gamma approximation is
 
-$$
-Q=D^\top R+\frac12\sum_i G_iR_i^2,
-$$
+```math
+Q = D^\top R + \frac{1}{2}\sum_i G_iR_i^2
+```
 
 where $G_i=S_i^2\partial^2V/\partial S_i^2$. Analytic cumulants of this Gaussian quadratic form provide the skewness and excess kurtosis used in the Cornish-Fisher quantile approximation. Its quantile is checked against simulation of the same $Q$.
 
